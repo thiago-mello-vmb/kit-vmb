@@ -57,8 +57,10 @@ fi
 # 1. Pacotes do sistema: zsh e Montserrat
 if ! command -v zsh >/dev/null || [ ! -f /usr/share/fonts/truetype/montserrat/Montserrat-Bold.ttf ]; then
   export DEBIAN_FRONTEND=noninteractive
-  apt-get install -y -q zsh fonts-montserrat >>"$LOG" 2>&1 || \
-    { apt-get update -q >>"$LOG" 2>&1 && apt-get install -y -q zsh fonts-montserrat >>"$LOG" 2>&1; } || \
+  # confdef/confold: mantém arquivos de configuração já existentes (ex.: /etc/zsh/zshrc) sem perguntar
+  APT_OPC=(-y -q -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold)
+  apt-get install "${APT_OPC[@]}" zsh fonts-montserrat </dev/null >>"$LOG" 2>&1 || \
+    { apt-get update -q >>"$LOG" 2>&1 && apt-get install "${APT_OPC[@]}" zsh fonts-montserrat </dev/null >>"$LOG" 2>&1; } || \
     aviso "não consegui instalar zsh e Montserrat (os testes e os títulos de vídeo dependem deles)"
 fi
 command -v zsh >/dev/null && ok "zsh"
