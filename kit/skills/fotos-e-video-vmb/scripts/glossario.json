@@ -1,0 +1,22 @@
+{
+  "_como_usar": "termos: palavras que o reconhecedor de fala deve preferir. trocas: o que ele costuma errar -> forma certa (palavra inteira, sem diferenciar maiúscula). Acrescente aqui cada erro novo que aparecer, só nomes de empresa, produto e sigla (nunca nome de cliente).",
+  "termos": [
+    "VMB", "VMB Invest", "Sistema VMB", "Estratégia e Risco", "Advisor",
+    "Icatu", "MAG", "MetLife", "Allianz", "Azos", "Prudential", "XP",
+    "DIT", "DG", "PGBL", "VGBL", "ITCMD", "ITBI", "holding", "LUFS"
+  ],
+  "trocas": {
+    "Ikatu": "Icatu",
+    "Icatú": "Icatu",
+    "Mag": "MAG",
+    "Megue": "MAG",
+    "Metlife": "MetLife",
+    "Met Life": "MetLife",
+    "Alianz": "Allianz",
+    "VMBE": "VMB",
+    "V M B": "VMB",
+    "PGBL's": "PGBLs",
+    "Pê Gê Bê Éle": "PGBL",
+    "Vê Gê Bê Éle": "VGBL"
+  }
+}

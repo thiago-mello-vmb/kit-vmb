@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 126" width="1360" height="252" role="img" aria-label="As cinco etapas da contratação">
+  <style>
+    .n { font: 600 17px "Montserrat", "Avenir Next", "Helvetica Neue", Arial, sans-serif; fill: #16232F; }
+    .t { font: 600 14px "Montserrat", "Avenir Next", "Helvetica Neue", Arial, sans-serif; fill: #16232F; }
+    .s { font: 400 12px "Inter", "Helvetica Neue", Arial, sans-serif; fill: #6B7A86; }
+  </style>
+  <line x1="68" y1="42" x2="612" y2="42" stroke="#DCE3E8" stroke-width="2"/>
+  <g text-anchor="middle">
+    <circle cx="68" cy="42" r="21" fill="#FFFFFF" stroke="#12B6D3" stroke-width="2.5"/><text class="n" x="68" y="48">1</text>
+    <text class="t" x="68" y="94">Conversa</text><text class="s" x="68" y="113">a família e os planos</text>
+    <circle cx="204" cy="42" r="21" fill="#FFFFFF" stroke="#12B6D3" stroke-width="2.5"/><text class="n" x="204" y="48">2</text>
+    <text class="t" x="204" y="94">Estudo</text><text class="s" x="204" y="113">a conta e a comparação</text>
+    <circle cx="340" cy="42" r="21" fill="#FFFFFF" stroke="#12B6D3" stroke-width="2.5"/><text class="n" x="340" y="48">3</text>
+    <text class="t" x="340" y="94">Proposta e DPS</text><text class="s" x="340" y="113">o que você assina</text>
+    <circle cx="476" cy="42" r="21" fill="#FFFFFF" stroke="#12B6D3" stroke-width="2.5"/><text class="n" x="476" y="48">4</text>
+    <text class="t" x="476" y="94">Análise</text><text class="s" x="476" y="113">a seguradora avalia</text>
+    <circle cx="612" cy="42" r="21" fill="#E3F6FA" stroke="#12B6D3" stroke-width="2.5"/><text class="n" x="612" y="48">5</text>
+    <text class="t" x="612" y="94">Apólice</text><text class="s" x="612" y="113">a proteção começa</text>
+  </g>
+</svg>

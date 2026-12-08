@@ -1,0 +1,341 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{nome_pagina}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>
+/* tema antes de pintar: o salvo, senão o do sistema (moldura VMB, o visual do painel padrão) */
+(function () {
+  let t = null;
+  try { t = localStorage.getItem("vmb-tema"); } catch (e) {}
+  if (t !== "claro" && t !== "escuro") t = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+  document.documentElement.dataset.tema = t;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* RELATÓRIO DE ANÁLISE na moldura VMB (o visual do painel padrão, skill painel-padrao-vmb; aprovado em 08/11/2026).
+   Mesmas variáveis, moldura, cartões e botão Claro / Escuro do painel. Preenchido por montar_relatorio(). */
+:root, :root[data-tema="claro"], :root[data-theme="light"] {
+  color-scheme: light;
+  --pagina: #E8EDF1; --pagina-luz: #F4F7F9;
+  --moldura: #F5F7F9; --moldura-topo: #FFFFFF; --moldura-borda: #DCE3E8;
+  --moldura-sombra: 0 1px 2px rgba(17,26,33,.05), 0 30px 60px -30px rgba(17,26,33,.25);
+  --cartao: #FFFFFF; --cartao-borda: #E3E9ED;
+  --cartao-sombra: 0 1px 2px rgba(17,26,33,.04), 0 10px 24px -16px rgba(17,26,33,.18);
+  --tinta: #16232F; --texto-2: #33424E; --apagado: #5F6E7A;
+  --grade: #EEF2F5; --trilho: #EEF2F5;
+  --acento: #12B6D3; --acento-texto: #077A8E; --acento-suave: #E6F6FA; --acento-borda: #BFE6EF;
+  --brilho: rgba(18,182,211,.10);
+  --bom: #1E7A49; --ruim: #B3261E;
+  --serie-1: #0A8CA3;
+}
+:root[data-tema="escuro"]:not([data-theme="light"]), :root[data-theme="dark"] {
+  color-scheme: dark;
+  --pagina: #0A1015; --pagina-luz: #111A21;
+  --moldura: #0F171D; --moldura-topo: #111A21; --moldura-borda: rgba(255,255,255,.08);
+  --moldura-sombra: 0 0 0 1px rgba(255,255,255,.02), 0 30px 60px -30px rgba(0,0,0,.8);
+  --cartao: #16212A; --cartao-borda: rgba(255,255,255,.07);
+  --cartao-sombra: inset 0 1px 0 rgba(255,255,255,.04), 0 12px 28px -18px rgba(0,0,0,.7);
+  --tinta: #FFFFFF; --texto-2: #C9D4DA; --apagado: #9FB0BA;
+  --grade: rgba(255,255,255,.06); --trilho: rgba(255,255,255,.06);
+  --acento: #12B6D3; --acento-texto: #4FC9E0; --acento-suave: #142E38; --acento-borda: rgba(18,182,211,.30);
+  --brilho: rgba(18,182,211,.12);
+  --bom: #5BC98F; --ruim: #FF8F80;
+  --serie-1: #0E9AB4;
+}
+/* sem JavaScript: segue o sistema */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]):not([data-theme="light"]) {
+    color-scheme: dark;
+    --pagina: #0A1015; --pagina-luz: #111A21;
+    --moldura: #0F171D; --moldura-topo: #111A21; --moldura-borda: rgba(255,255,255,.08);
+    --moldura-sombra: 0 0 0 1px rgba(255,255,255,.02), 0 30px 60px -30px rgba(0,0,0,.8);
+    --cartao: #16212A; --cartao-borda: rgba(255,255,255,.07);
+    --cartao-sombra: inset 0 1px 0 rgba(255,255,255,.04), 0 12px 28px -18px rgba(0,0,0,.7);
+    --tinta: #FFFFFF; --texto-2: #C9D4DA; --apagado: #9FB0BA;
+    --grade: rgba(255,255,255,.06); --trilho: rgba(255,255,255,.06);
+    --acento: #12B6D3; --acento-texto: #4FC9E0; --acento-suave: #142E38; --acento-borda: rgba(18,182,211,.30);
+    --brilho: rgba(18,182,211,.12);
+    --bom: #5BC98F; --ruim: #FF8F80;
+    --serie-1: #0E9AB4;
+  }
+}
+:root {
+  --f-titulo: "Montserrat", system-ui, sans-serif;
+  --f-texto: "Inter", system-ui, sans-serif;
+  --r-moldura: 24px; --r-cartao: 16px; --r-pilula: 999px;
+  --curva: cubic-bezier(.2, .7, .3, 1);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font: 400 14px/1.5 var(--f-texto); color: var(--tinta); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  background: radial-gradient(1200px 600px at 50% -200px, var(--pagina-luz), var(--pagina) 70%) fixed, var(--pagina);
+  transition: background-color .3s; }
+.num { font-variant-numeric: tabular-nums; }
+h1, h2, h3, p { margin: 0; }
+.entra { animation: surge .52s var(--curva) .05s both; }
+@keyframes surge { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* ---------- a moldura ---------- */
+.fora { padding: 32px max(16px, env(safe-area-inset-right, 0px)) 32px max(16px, env(safe-area-inset-left, 0px)); }
+.moldura { position: relative; max-width: 1320px; margin: 0 auto; border-radius: var(--r-moldura); background: var(--moldura);
+  border: 1px solid var(--moldura-borda); box-shadow: var(--moldura-sombra); overflow: hidden; }
+.moldura::before { content: ""; position: absolute; left: 0; right: 0; top: 64px; height: 360px; pointer-events: none;
+  background: radial-gradient(700px 260px at 30% 0%, var(--brilho), transparent 70%); }
+.moldura > * { position: relative; }
+
+/* barra do topo da moldura */
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; background: var(--moldura-topo); border-bottom: 1px solid var(--moldura-borda); }
+.barra-esq { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.logo { height: 20px; width: auto; align-self: center; display: block; flex: none; }
+.logo.branca { display: none; }
+:root[data-tema="escuro"]:not([data-theme="light"]) .logo.branca, :root[data-theme="dark"] .logo.branca { display: block; }
+:root[data-tema="escuro"]:not([data-theme="light"]) .logo.preta, :root[data-theme="dark"] .logo.preta { display: none; }
+.divisor { width: 1px; height: 28px; background: var(--moldura-borda); flex: none; }
+.titulo-barra { min-width: 0; }
+.titulo-barra small { display: block; font-size: 12px; color: var(--apagado); }
+.titulo-barra h1 { font: 600 17px/1.3 var(--f-titulo); letter-spacing: -.01em; text-wrap: balance; }
+.barra-dir { display: flex; align-items: center; gap: 12px; flex: none; }
+.pilula { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pilula); border: 1px solid var(--cartao-borda); background: var(--cartao); font-size: 12px; color: var(--texto-2); white-space: nowrap; }
+.tema { display: inline-flex; padding: 3px; border-radius: var(--r-pilula); border: 1px solid var(--cartao-borda); background: var(--moldura); }
+.tema button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--apagado); font: 500 12px/1 var(--f-texto); padding: 6px 10px; border-radius: var(--r-pilula); cursor: pointer; }
+.tema button svg { width: 14px; height: 14px; }
+.tema button[aria-pressed="true"] { background: var(--cartao); color: var(--tinta); box-shadow: 0 1px 2px rgba(17,26,33,.12); }
+
+.conteudo { padding: 24px; display: grid; gap: 16px; }
+.linha { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.c5 { grid-column: span 5; } .c6 { grid-column: span 6; } .c7 { grid-column: span 7; } .c12 { grid-column: span 12; }
+.secao { margin: 10px 2px -2px; font: 600 16px/1.3 var(--f-titulo); letter-spacing: -.01em; color: var(--tinta); }
+
+/* cartões */
+.cartao { border-radius: var(--r-cartao); background: var(--cartao); border: 1px solid var(--cartao-borda); box-shadow: var(--cartao-sombra); padding: 20px 22px; min-width: 0; display: flex; flex-direction: column; transition: background-color .3s, border-color .3s; }
+.cartao-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.cartao h2 { font: 600 15px/1.35 var(--f-titulo); letter-spacing: -.005em; text-wrap: balance; }
+.cartao .nota { display: block; margin-top: 4px; font-size: 12px; color: var(--apagado); }
+.cab { display: flex; align-items: center; gap: 10px; }
+.rotulo { font-size: 13px; color: var(--apagado); }
+.icone { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: var(--acento-texto); background: var(--acento-suave); flex: none; }
+.icone svg { width: 16px; height: 16px; }
+.texto p, .achado-texto p { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--texto-2); max-width: 75ch; }
+strong, b { font-weight: 600; color: var(--tinta); }
+b.bom { color: var(--bom); } b.ruim { color: var(--ruim); }
+code { font-size: 12.5px; }
+
+/* o número herói (cartão de destaque do kit) */
+.destaque .valor { display: block; margin-top: 10px; font: 600 44px/1 var(--f-titulo); letter-spacing: -.03em; }
+.destaque .variacao { margin-top: 10px; font-size: 13px; color: var(--texto-2); }
+.mini { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--cartao-borda); }
+.mini small { display: block; font-size: 12px; color: var(--apagado); }
+.mini strong { display: block; margin-top: 4px; font: 600 18px/1.2 var(--f-titulo); letter-spacing: -.01em; }
+.mini span { font-size: 12px; color: var(--texto-2); }
+.comparativo { margin-top: auto; padding-top: 22px; }
+.comp-titulo { font-size: 12px; color: var(--apagado); margin-bottom: 10px; }
+.comp-trilho { position: relative; height: 10px; border-radius: var(--r-pilula); background: var(--trilho); }
+.comp-barra { height: 100%; width: 0; border-radius: var(--r-pilula); background: linear-gradient(90deg, var(--serie-1), var(--acento)); transition: width 1s var(--curva); }
+.comp-marca { position: absolute; top: -5px; width: 2px; height: 20px; background: var(--tinta); border-radius: 1px; }
+.comp-legenda { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--apagado); }
+.comp-legenda span { white-space: nowrap; }
+.marca-mini { display: inline-block; width: 2px; height: 10px; margin-right: 6px; vertical-align: -1px; border-radius: 1px; background: var(--tinta); }
+
+/* indicadores */
+.indicadores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.indicadores > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.indicadores.largos { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.indicadores.largos > :last-child:nth-child(odd) { grid-column: auto; }
+.ind-cab { display: flex; align-items: center; gap: 10px; }
+.indicador .valor { display: block; margin-top: 14px; font: 600 26px/1.05 var(--f-titulo); letter-spacing: -.02em; }
+.indicador .variacao { margin-top: 6px; font-size: 12px; color: var(--texto-2); }
+
+/* o que fazer (a "Leitura do período" do kit), cuidados e método */
+.leitura { background: var(--acento-suave); border-color: var(--acento-borda); box-shadow: none; }
+.leitura .cab .icone { background: var(--cartao); }
+.leitura h2 { color: var(--acento-texto); }
+.leitura ul, .pontos, .metodo ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.leitura li, .pontos li, .metodo li { position: relative; padding-left: 18px; font-size: 13px; color: var(--texto-2); line-height: 1.5; }
+.leitura li::before, .pontos li::before, .metodo li::before { content: ""; position: absolute; left: 4px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--acento); }
+.pontos li::before, .metodo li::before { background: var(--apagado); }
+.leitura li.prazo { padding-left: 0; margin-top: 4px; font-size: 12.5px; font-weight: 600; color: var(--acento-texto); }
+.leitura li.prazo::before { display: none; }
+.leitura li.prazo:first-child { margin-top: 0; }
+.resumo .texto p:first-child { margin-top: 8px; }
+.resumo .depois { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--cartao-borda); }
+
+/* achados: texto à esquerda, gráfico à direita */
+.achado-corpo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
+.figura { margin: 14px 0 0; }
+.graf { display: block; width: 100%; height: auto; border-radius: 10px; }
+.graf.escuro { display: none; }
+:root[data-tema="escuro"]:not([data-theme="light"]) .graf.claro, :root[data-theme="dark"] .graf.claro { display: none; }
+:root[data-tema="escuro"]:not([data-theme="light"]) .graf.escuro, :root[data-theme="dark"] .graf.escuro { display: block; }
+.graf.unico { display: block; background: #FFFFFF; }
+
+/* tabela */
+.tabela-wrap { overflow-x: auto; margin-top: 14px; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.tabela th, .tabela td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--cartao-borda); white-space: nowrap; color: var(--texto-2); }
+.tabela th:first-child, .tabela td:first-child { text-align: left; }
+.tabela thead th { color: var(--apagado); font-weight: 500; }
+.tabela tr:last-child td { border-bottom: 0; }
+.tabela + .tabela { margin-top: 20px; }
+
+/* rodapé da moldura */
+.rodape { display: flex; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap; padding: 14px 24px; border-top: 1px solid var(--moldura-borda); font-size: 12px; color: var(--apagado); }
+
+/* sem JavaScript: logo e gráficos seguem o sistema */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]):not([data-theme="light"]) .logo.preta, :root:not([data-tema]):not([data-theme="light"]) .graf.claro { display: none; }
+  :root:not([data-tema]):not([data-theme="light"]) .logo.branca, :root:not([data-tema]):not([data-theme="light"]) .graf.escuro { display: block; }
+}
+
+/* tablet e celular */
+@media (max-width: 1100px) {
+  .c5, .c6, .c7 { grid-column: span 12; }
+  .achado-corpo { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 720px) {
+  .fora { padding-top: 12px; padding-bottom: 12px; }
+  .moldura { border-radius: 18px; }
+  .barra { flex-wrap: wrap; padding: 12px 16px; }
+  .divisor, .pilula.periodo { display: none; }
+  .barra-esq { flex-wrap: wrap; gap: 8px 14px; }
+  .titulo-barra h1 { font-size: 16px; }
+  .conteudo { padding: 14px; gap: 12px; }
+  .linha, .indicadores { gap: 12px; }
+  .cartao { padding: 16px; }
+  .destaque .valor { font-size: 38px; }
+  .rodape { padding: 12px 16px; }
+}
+@media (max-width: 420px) {
+  .indicadores { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entra { animation: none; }
+  .comp-barra { transition: none; }
+}
+@media print {
+  body { background: #FFFFFF; }
+  .fora { padding: 0; }
+  .moldura { box-shadow: none; border: 0; }
+  .moldura::before, .tema { display: none; }
+  .entra { animation: none; }
+  .cartao { break-inside: avoid; box-shadow: none; }
+}
+</style>
+
+<div class="fora">
+<section class="moldura entra" aria-label="{{nome_pagina}}">
+
+  <header class="barra">
+    <div class="barra-esq">
+      <img class="logo preta" alt="VMB Invest Corretora" src="{{logo_preta}}">
+      <img class="logo branca" alt="VMB Invest Corretora" src="{{logo_branca}}">
+      <span class="divisor" aria-hidden="true"></span>
+      <div class="titulo-barra">
+        <small>{{area}}</small>
+        <h1>{{titulo}}</h1>
+      </div>
+    </div>
+    <div class="barra-dir">
+      {{pilulas}}
+      <div class="tema" role="group" aria-label="Modo de cor">
+        <button type="button" data-tema="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro</button>
+        <button type="button" data-tema="escuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>Escuro</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="conteudo">
+    {{numeros}}
+
+    <div class="linha">
+      <article class="cartao resumo c7">
+        <h2>O que encontramos</h2>
+        <div class="texto">{{encontramos}}</div>
+        <h2 class="depois">Por que importa</h2>
+        <div class="texto">{{importa}}</div>
+      </article>
+      <article class="cartao leitura c5">
+        <div class="cab">
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg></span>
+          <h2>O que fazer</h2>
+        </div>
+        <ul>{{acoes}}</ul>
+      </article>
+    </div>
+
+    {{achados}}
+
+    {{projecao}}
+
+    {{implicacoes}}
+
+    <div class="linha">
+      <article class="cartao c7">
+        <div class="cab">
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 20h18z"/><path d="M12 10v4M12 17h.01"/></svg></span>
+          <h2>Cuidados ao ler</h2>
+        </div>
+        <ul class="pontos">{{cuidados}}</ul>
+      </article>
+      <article class="cartao metodo c5">
+        <div class="cab">
+          <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg></span>
+          <h2>Como foi feito</h2>
+        </div>
+        <div class="texto">{{metodo}}</div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="rodape">
+    <span>{{fonte}}</span>
+    <span>{{rodape}}</span>
+  </footer>
+</section>
+</div>
+
+<script>
+/* números contam até o valor e a barra do destaque cresce em 1s (sem animação se o sistema pedir menos movimento) */
+(function () {
+  const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".comp-marca[data-x]").forEach(mk => mk.style.left = `calc(${mk.dataset.x * 100}% - 1px)`);
+  const barras = () => document.querySelectorAll(".comp-barra[data-w]").forEach(b => b.style.width = (b.dataset.w * 100) + "%");
+  if (reduz) { barras(); return; }
+  requestAnimationFrame(() => requestAnimationFrame(barras));
+  document.querySelectorAll("[data-conta]").forEach(el => {
+    const txt = el.textContent, m = txt.match(/^([^\d]*?)(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d+))?(.*)$/);
+    if (!m) return;
+    const casas = m[3] ? m[3].length : 0;
+    const alvo = Number(m[2].replace(/\./g, "") + (m[3] ? "." + m[3] : ""));
+    const fmt = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+    const t0 = performance.now(), dur = 900;
+    (function passo(t) {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = k < 1 ? m[1] + fmt.format(alvo * e) + m[4] : txt;   /* o texto final é sempre o original */
+      if (k < 1) requestAnimationFrame(passo);
+    })(t0);
+  });
+})();
+
+/* Claro / Escuro: o data-theme da página do Claude manda, quando existe; senão, o data-tema do botão */
+function temaAtivo() {
+  const h = document.documentElement.dataset.theme;
+  return h === "dark" ? "escuro" : h === "light" ? "claro" : document.documentElement.dataset.tema;
+}
+function marcaTema() {
+  const t = temaAtivo();
+  document.querySelectorAll(".tema button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tema === t)));
+}
+document.querySelectorAll(".tema button").forEach(b => b.addEventListener("click", () => {
+  const raiz = document.documentElement;
+  raiz.dataset.tema = b.dataset.tema;
+  if (raiz.hasAttribute("data-theme")) raiz.dataset.theme = b.dataset.tema === "escuro" ? "dark" : "light";
+  try { localStorage.setItem("vmb-tema", b.dataset.tema); } catch (e) {}
+  marcaTema();
+}));
+new MutationObserver(marcaTema).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+marcaTema();
+</script>

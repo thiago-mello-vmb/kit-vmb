@@ -1,0 +1,28 @@
+{
+  "_leia": "Modelo de plano para o video_editar.py. Copie para a pasta do vídeo como plano.json e troque o que precisar. Tempos de trechos, legenda e borrar: do ORIGINAL. Tempos de textos, graficos e capa: do vídeo FINAL. Posições de 0 a 1. Campos começados com _ são ignorados.",
+  "entrada": "bruto/VIDEO.MOV",
+  "saida": "editado/v1-reels.mp4",
+  "formato": "9:16",
+  "enquadramento": {"x": 0.5, "y": 0.45, "zoom": 1.0},
+  "trechos": [
+    {"de": 0.8, "ate": 12.4},
+    {"de": 13.1, "ate": 24.0, "zoom": 1.12}
+  ],
+  "luz": {"brilho": 0.0, "contraste": 1.0, "saturacao": 1.0, "gama": 1.0},
+  "audio": {"lufs": -14, "passa_alta": 80, "tirar_chiado": false},
+  "sons": true,
+  "legenda": {"srt": "analise/legenda_aprovada.srt", "y": 0.775, "tam": 66, "destaques": ["seguro de vida", "família"]},
+  "textos": [
+    {"texto": "Quanto vale a sua renda?", "de": 0, "ate": 2.8, "y": 0.18, "tam": 78, "caixa": true}
+  ],
+  "graficos": [
+    {"tipo": "numero", "valor": 1200000, "prefixo": "R$", "rotulo": "exemplo: 10 anos de custo de vida", "de": 5, "ate": 8, "y": 0.2},
+    {"tipo": "lista", "itens": ["Filhos ou dependentes", "Renda concentrada", "Sucessão pela frente"], "de": 9, "intervalo": 0.6, "ate": 13, "y": 0.22},
+    {"tipo": "icone", "nome": "escudo", "rotulo": "Proteção", "de": 14, "ate": 16, "y": 0.2}
+  ],
+  "borrar": [
+    {"x": 0.55, "y": 0.60, "w": 0.40, "h": 0.25, "de": 10, "ate": 14}
+  ],
+  "fps": 30,
+  "capa": 1.5
+}

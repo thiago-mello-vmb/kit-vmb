@@ -1,0 +1,19 @@
+# Python do Kit VMB (~/.venvs/kit-vmb). Instalado pelo instalar.sh.
+# Testado com o Python 3.9.6 que vem com as ferramentas da Apple. O pip escolhe sozinho a versão que serve.
+
+# documentos, decks e fotos
+pillow>=10
+pymupdf>=1.23
+markdown>=3.4
+opencv-python-headless>=4.8
+
+# análise de dados
+pandas>=2.1
+numpy>=1.23
+scipy>=1.9
+statsmodels>=0.13
+scikit-learn>=1.1
+pingouin>=0.5.3,<0.6
+matplotlib>=3.6
+seaborn>=0.12
+openpyxl>=3.1
