@@ -36,8 +36,21 @@ if [ "${1:-}" = "--testar" ]; then
     s=$(basename "$d"); T="$d/teste.sh"
     grep -qx "$s" "$MEM/skills.txt" 2>/dev/null && [ -f "$T" ] || continue
     printf "  %s ... " "$s"
-    if timeout 600 zsh "$T" "$OUT/$s" > "$OUT/$s.log" 2>&1; then echo ok; else echo "falhou (veja $OUT/$s.log)"; FAL=$((FAL+1)); fi
+    if [ "$s" = fotos-e-video-vmb ]; then
+      # O teste do kit começa pela leitura de texto do Mac (Apple Vision), que não existe no Linux,
+      # e para ali. Aqui rodam só as partes que valem no Linux: foto e vídeo.
+      CMD=("$PY" -I -c 'import sys,runpy
+from pathlib import Path
+d,o=sys.argv[1],Path(sys.argv[2]); sys.path.insert(0,d); o.mkdir(parents=True,exist_ok=True)
+m=runpy.run_path(d+"/teste.py",run_name="kit")
+m["teste_foto"](o); m["teste_video"](o)
+print("falhas:",m["FALHAS"]); sys.exit(1 if m["FALHAS"] else 0)' "$d/scripts" "$OUT/$s")
+    else
+      CMD=(zsh "$T" "$OUT/$s")
+    fi
+    if timeout 600 "${CMD[@]}" > "$OUT/$s.log" 2>&1; then echo ok; else echo "falhou (veja $OUT/$s.log)"; FAL=$((FAL+1)); fi
   done
+  echo "  (no Linux não há leitura de texto nem transcrição da Apple: cobrir dados só com --regiao)"
   echo "Saídas em $OUT"; exit $(( FAL > 0 ))
 fi
 
